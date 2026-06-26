@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap");
+
+:root {
+  /* ── Green-forward Apple-inspired palette ── */
+  --green-primary: #1db954;
+  --green-deep: #0d9f45;
+  --green-bright: #30d158;
+  --green-soft: rgba(29, 185, 84, 0.15);
+  --green-glow: rgba(48, 209, 88, 0.25);
+
+  --bg-base: #0a0a0b;
+  --bg-elevated: #111112;
+  --bg-card: #161618;
+  --bg-card2: #1c1c1e;
+  --bg-input: #1c1c1e;
+  --bg-pill: #2c2c2e;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+  --border-green: rgba(48, 209, 88, 0.25);
+
+  --text-primary: #f2f2f7;
+  --text-secondary: #8e8e93;
+  --text-tertiary: #48484a;
+  --text-green: #30d158;
+
+  --red: #ff453a;
+  --orange: #ff9f0a;
+  --yellow: #ffd60a;
+  --blue: #0a84ff;
+  --purple: #bf5af2;
+  --pink: #ff375f;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  --font:
+    "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    sans-serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  font-family: var(--font);
+  background: var(--bg-base);
+  color: var(--text-primary);
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  display: none;
+}
+* {
+  scrollbar-width: none;
+}
+
+/* iOS font size lock */
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+/* Animations */
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.38s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.3s ease;
+}
+
+@keyframes pulse-green {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+.animate-pulse-green {
+  animation: pulse-green 1.5s ease-in-out infinite;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+.animate-pop {
+  animation: pop 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Badge colors — updated for green theme */
+.badge-exam {
+  background: rgba(255, 69, 58, 0.15);
+  color: #ff453a;
+}
+.badge-test {
+  background: rgba(255, 159, 10, 0.15);
+  color: #ff9f0a;
+}
+.badge-vortrag {
+  background: rgba(191, 90, 242, 0.15);
+  color: #bf5af2;
+}
+.badge-sport {
+  background: rgba(48, 209, 88, 0.15);
+  color: #30d158;
+}
+.badge-other {
+  background: rgba(142, 142, 147, 0.15);
+  color: #8e8e93;
+}
+
+/* Smooth scroll */
+.scroll-smooth {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(28, 28, 30, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Nav active indicator */
+.nav-active-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--green-bright);
+  margin-top: 2px;
+}
